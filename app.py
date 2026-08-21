@@ -322,7 +322,7 @@ elif page == "About Project":
     - Python
     - Streamlit
     - SQLite
-    - OpenAI API
+    - Gemini API
     - Generative AI / Large Language Models
 
     ### Main Features
