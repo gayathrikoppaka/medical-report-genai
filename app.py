@@ -73,6 +73,11 @@ if page == "Generate Report":
 
         with col1:
 
+            patient_name = st.text_input(
+                "Patient Name",
+                placeholder="Enter a patient name"
+            )
+
             age = st.number_input(
                 "Patient Age",
                 min_value=0,
@@ -154,6 +159,7 @@ if page == "Generate Report":
                 ):
 
                     report = generate_medical_report(
+                        patient_name=patient_name,
                         age=age,
                         gender=gender,
                         symptoms=symptoms,
@@ -163,6 +169,7 @@ if page == "Generate Report":
                     )
 
                     save_report(
+                        patient_name=patient_name,
                         age=age,
                         gender=gender,
                         symptoms=symptoms,
@@ -222,6 +229,7 @@ elif page == "Previous Reports":
 
             (
                 report_id,
+                patient_name,
                 age,
                 gender,
                 symptoms,
@@ -243,6 +251,11 @@ elif page == "Previous Reports":
                 col1, col2 = st.columns(2)
 
                 with col1:
+
+                    st.write(
+                        f"**Patient Name:** "
+                        f"{patient_name or 'Not provided'}"
+                    )
 
                     st.write(
                         f"**Age:** {age}"

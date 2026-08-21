@@ -36,6 +36,7 @@ def get_client():
 
 
 def generate_medical_report(
+    patient_name,
     age,
     gender,
     symptoms,
@@ -45,6 +46,7 @@ def generate_medical_report(
 ):
 
     prompt = build_medical_report_prompt(
+        patient_name=patient_name,
         age=age,
         gender=gender,
         symptoms=symptoms,

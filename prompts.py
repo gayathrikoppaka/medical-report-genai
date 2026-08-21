@@ -13,6 +13,7 @@ def clean_value(value):
 
 
 def build_medical_report_prompt(
+    patient_name,
     age,
     gender,
     symptoms,
@@ -25,6 +26,7 @@ def build_medical_report_prompt(
     with many different patient inputs.
     """
 
+    patient_name = clean_value(patient_name)
     age = clean_value(age)
     gender = clean_value(gender)
     symptoms = clean_value(symptoms)
@@ -38,6 +40,9 @@ You are a synthetic medical report generator used only for a college educational
 The information below belongs to a fictional patient.
 
 PATIENT INFORMATION
+
+Patient name:
+{patient_name}
 
 Age:
 {age}

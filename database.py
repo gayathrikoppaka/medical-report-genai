@@ -22,6 +22,7 @@ def create_table():
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS reports (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            patient_name TEXT,
             patient_age INTEGER,
             gender TEXT,
             symptoms TEXT,
@@ -33,11 +34,20 @@ def create_table():
         )
     """)
 
+    cursor.execute("PRAGMA table_info(reports)")
+    columns = {column[1] for column in cursor.fetchall()}
+
+    if "patient_name" not in columns:
+        cursor.execute(
+            "ALTER TABLE reports ADD COLUMN patient_name TEXT"
+        )
+
     conn.commit()
     conn.close()
 
 
 def save_report(
+    patient_name,
     age,
     gender,
     symptoms,
@@ -55,6 +65,7 @@ def save_report(
 
     cursor.execute("""
         INSERT INTO reports (
+            patient_name,
             patient_age,
             gender,
             symptoms,
@@ -63,8 +74,9 @@ def save_report(
             report_type,
             generated_report
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     """, (
+        patient_name,
         age,
         gender,
         symptoms,
@@ -90,6 +102,7 @@ def get_all_reports():
     cursor.execute("""
         SELECT
             id,
+            patient_name,
             patient_age,
             gender,
             symptoms,
@@ -120,6 +133,7 @@ def get_report_by_id(report_id):
     cursor.execute("""
         SELECT
             id,
+            patient_name,
             patient_age,
             gender,
             symptoms,
